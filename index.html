@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STARLIKE PIZZERIA BOSQUES PUEBLA | Menú Digital</title>
+  <meta name="description" content="Menú digital oficial de Starlike Pizzeria Bosques Puebla. Blvd. Monterrey 116-Loc 1, Bosques de San Sebastián, 72310 Heroica Puebla de Zaragoza, Pue." />
+  
+  <!-- Favicon oficial en formato PNG -->
+  <link rel="icon" type="image/png" href="iconos/icono_starlike.png" />
+
+  <!-- Tipografías Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Hoja de estilos -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fondo estrellado -->
+  <div class="stars-bg" aria-hidden="true"></div>
+
+  <!-- Barra Superior Sticky -->
+  <header class="navbar">
+    <div class="container navbar-content">
+      <a href="#" class="brand">
+        <div class="brand-logo">
+          <img src="iconos/icono_starlike.png" alt="Logo Starlike Pizzeria Bosques Puebla" width="42" height="42" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">STARLIKE PIZZERIA</span>
+          <span class="brand-subtitle">BOSQUES PUEBLA</span>
+        </div>
+      </a>
+
+      <div class="navbar-actions">
+        <a href="https://www.google.com/maps/search/?api=1&query=Blvd.+Monterrey+116+Bosques+de+San+Sebastian+72310+Puebla" target="_blank" rel="noopener" class="badge-location" title="Ver ubicación en Google Maps">
+          <img src="iconos/icono_ubicacion.png" alt="Ubicación" width="16" height="16" />
+          <span>Blvd. Monterrey 116-Loc 1</span>
+        </a>
+        <button id="open-cart-btn" class="btn-cart" aria-label="Ver pedido">
+          <img src="iconos/icono_carrito.png" alt="Carrito" width="18" height="18" />
+          <span>Pedido</span>
+          <span id="cart-count" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero / Banner Principal -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-info">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>Horno encendido • Lun a Dom 1:00 PM – 10:30 PM</span>
+        </div>
+        <h1>Sabor de otra galaxia en <span class="text-gold">Bosques de San Sebastián</span></h1>
+        <p class="hero-desc">
+          Masa artesanal recién horneada, queso 100% mozzarella fundido y combinaciones estelares. Visítanos en nuestra sucursal oficial o pide directo a domicilio en Puebla.
+        </p>
+
+        <div class="address-card">
+          <div class="address-icon">
+            <img src="iconos/icono_tienda.png" alt="Sucursal Oficial" width="32" height="32" />
+          </div>
+          <div class="address-details">
+            <strong>Dirección Oficial:</strong>
+            <p id="official-address">Blvd. Monterrey 116-Loc 1, Bosques de San Sebastián, 72310 Heroica Puebla de Zaragoza, Pue.</p>
+          </div>
+          <div class="address-buttons">
+            <button id="copy-address-btn" class="btn-outline-sm" type="button">Copiar dirección</button>
+            <a href="https://www.google.com/maps/search/?api=1&query=Blvd.+Monterrey+116+Bosques+de+San+Sebastian+72310+Puebla" target="_blank" rel="noopener" class="btn-gold-sm">Ver Mapa</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="promo-card">
+          <span class="promo-tag">PROMO BOSQUES</span>
+          <h3>Envío GRATIS en Zona Bosques</h3>
+          <p>En pedidos mayores a <strong>$299 MXN</strong> saliendo desde Blvd. Monterrey 116-Loc 1.</p>
+          <a href="#menu-section" class="btn-primary">Explorar Menú ↓</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Controles de Búsqueda y Categorías -->
+  <main id="menu-section" class="container main-content">
+    <div class="menu-controls">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input type="text" id="search-input" placeholder="Buscar pizza, ingrediente o paquete (ej. Pastor, Pepperoni, Alitas)..." />
+        <button id="clear-search-btn" class="clear-search hidden" aria-label="Limpiar búsqueda">✕</button>
+      </div>
+
+      <nav class="category-tabs" id="category-tabs" aria-label="Categorías del menú">
+        <button class="tab-btn active" data-category="todas">Todas</button>
+        <button class="tab-btn" data-category="especialidades">Especialidades Starlike</button>
+        <button class="tab-btn" data-category="clasicas">Clásicas</button>
+        <button class="tab-btn" data-category="paquetes">Paquetes Bosques</button>
+        <button class="tab-btn" data-category="complementos">Alitas y Complementos</button>
+        <button class="tab-btn" data-category="bebidas">Bebidas</button>
+        <button class="tab-btn" data-category="postres">Postres</button>
+      </nav>
+    </div>
+
+    <!-- Cuadrícula Dinámica de Productos -->
+    <div id="menu-grid" class="menu-grid"></div>
+
+    <!-- Estado vacío si no hay resultados -->
+    <div id="empty-state" class="empty-state hidden">
+      <p>No encontramos productos con esa búsqueda en Starlike Pizzeria Bosques.</p>
+      <button id="reset-filters-btn" class="btn-gold-sm">Ver todo el menú</button>
+    </div>
+  </main>
+
+  <!-- Pie de Página con Ubicación Oficial y Mapa -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-row">
+          <img src="iconos//icono_starlike.png" alt="Starlike Pizzeria" width="38" height="38" />
+          <h3>STARLIKE PIZZERIA BOSQUES PUEBLA</h3>
+        </div>
+        <p class="footer-address">
+          <img src="iconos/icono_starlike.png" alt="Pin" width="16" height="16" class="inline-icon" />
+          <strong>Blvd. Monterrey 116-Loc 1</strong>, Bosques de San Sebastián, 72310 Heroica Puebla de Zaragoza, Pue.
+        </p>
+        <p class="footer-hours">Horario: Lunes a Domingo de 1:00 PM a 10:30 PM</p>
+        <p class="footer-delivery">Reparto rápido en Bosques de San Sebastián, Blvd. Xonacatepec, Amalucan, Rivera Anaya y alrededores.</p>
+      </div>
+
+      <div class="footer-map-box">
+        <h4>Ubicación y Cobertura Local</h4>
+        <img src="img/mapavectorialpizzeria.jpg" alt="Mapa de ubicación Blvd. Monterrey 116-Loc 1, Bosques de San Sebastián" class="local-map-svg" />
+        <div class="footer-links">
+          <a href="https://www.google.com/maps/search/?api=1&query=Blvd.+Monterrey+116+Bosques+de+San+Sebastian+72310+Puebla" target="_blank" rel="noopener" class="btn-gold-sm">Abrir en Google Maps ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 STARLIKE PIZZERIA BOSQUES PUEBLA • Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Cajón Lateral del Carrito (Drawer) -->
+  <div id="cart-backdrop" class="cart-backdrop hidden"></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-header">
+      <div>
+        <h2>Tu Pedido Starlike</h2>
+        <small>Sucursal Blvd. Monterrey 116-Loc 1</small>
+      </div>
+      <button id="close-cart-btn" class="close-btn" aria-label="Cerrar carrito">✕</button>
+    </div>
+
+    <div id="cart-items-container" class="cart-items"></div>
+
+    <div class="cart-footer">
+      <!-- Modalidad de Entrega -->
+      <div class="delivery-toggle">
+        <button type="button" class="mode-btn active" data-mode="domicilio">
+          <img src="iconos/icono_moto.png" alt="Domicilio" width="16" height="16" />
+          <span>A Domicilio</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="sucursal">
+          <img src="iconos/icono_tienda.png" alt="Sucursal" width="16" height="16" />
+          <span>Recoger en Local</span>
+        </button>
+      </div>
+
+      <div id="delivery-address-box" class="form-group">
+        <label for="customer-address">Dirección de entrega (Calle, número, colonia/sección):</label>
+        <input type="text" id="customer-address" placeholder="Ej. Blvd. Monterrey #210, Bosques de San Sebastián..." />
+      </div>
+
+      <div id="pickup-info-box" class="pickup-notice hidden">
+        <img src="iconos/icono_ubicacion.png" alt="Pin" width="15" height="15" class="inline-icon" />
+        <span>Recoges en: <strong>Blvd. Monterrey 116-Loc 1, Bosques de San Sebastián, 72310 Puebla, Pue.</strong> (Tiempo estimado: 20-25 min)</span>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="customer-name">Tu Nombre:</label>
+          <input type="text" id="customer-name" placeholder="Nombre completo" />
+        </div>
+        <div class="form-group">
+          <label for="payment-method">Forma de Pago:</label>
+          <select id="payment-method">
+            <option value="Efectivo">Efectivo</option>
+            <option value="Transferencia SPEI">Transferencia SPEI</option>
+            <option value="Tarjeta / Terminal">Tarjeta (Terminal)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Desglose de Totales -->
+      <div class="totals-box">
+        <div class="total-row">
+          <span>Subtotal:</span>
+          <span id="subtotal-amount">$0.00 MXN</span>
+        </div>
+        <div class="total-row">
+          <span>Envío Zona Bosques:</span>
+          <span id="shipping-amount">$25.00 MXN</span>
+        </div>
+        <div class="total-row grand-total">
+          <span>Total a pagar:</span>
+          <span id="total-amount">$0.00 MXN</span>
+        </div>
+      </div>
+
+      <button id="checkout-btn" class="btn-whatsapp" type="button">
+        <img src="iconos/icono_whatsapp.png" alt="WhatsApp" width="20" height="20" />
+        <span>Confirmar Pedido por WhatsApp</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Notificación Toast -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <!-- Enlace al JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
